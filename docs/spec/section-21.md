@@ -1,6 +1,6 @@
 # §21 Robot Registry Integration
 
-*Status: Stable · New in v1.3 · RCAN v1.3*
+*Status: Stable · Introduced in v1.3 · RCAN v3.2*
 
 !!! info ""
     **Overview:** §21 specifies how a RCAN-compliant robot runtime integrates with an external Robot Registry (such as the [Robot Registry Foundation](https://robotregistryfoundation.org)). It defines the canonical relationship between Robot Registration Numbers (RRNs) and Robot URIs (RURIs), the challenge-response ownership proof flow, and two new RCAN message types: `REGISTRY_REGISTER` and `REGISTRY_RESOLVE`.

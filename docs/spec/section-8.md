@@ -1,6 +1,9 @@
 # §8 Robot Config (RCAN File)
 
-*Status: Stable · RCAN v1.3*
+*Status: Stable · RCAN v3.2*
+
+!!! note "Section numbering note (§8 vs §5)"
+    Subsections §8.1–§8.7 below cover the `.rcan.yaml` / `ROBOT.md` robot configuration schema (including §8.6 Multi-Runtime Agent Declaration and proposed §8.7 Voice Block). Security wire-protocol provisions formerly labelled §8.3–§8.7 in the v1.5/v1.6 documentation pages (Replay Prevention, Clock Sync, Cloud Relay Identity, Key Lifecycle & Rotation, and Registry Trust Anchors / LoA) are canonically indexed under **§5.5–§5.9** on [rcan.dev/docs/](https://rcan.dev/docs/).
 
 A RCAN config file (extension `.rcan.yaml`) is the primary artifact that describes a robot. It defines identity, hardware drivers, LLM agent configuration, network settings, and capability declarations. Implementations MUST validate configs against the published JSON Schema before starting any runtime.
 
@@ -10,7 +13,7 @@ A RCAN config file (extension `.rcan.yaml`) is the primary artifact that describ
 
 The `.rcan.yaml` file is the single source of truth for a robot's configuration. It is human-readable, version-controlled, and schema-validated. One robot = one config file.
 
-Implementations MUST validate configs against the JSON Schema published at [rcan.dev/schema/rcan.schema.json](https://rcan.dev/schema/rcan.schema.json) before starting any runtime. A config that fails schema validation MUST prevent the runtime from starting.
+Implementations MUST validate configs against the JSON Schema published at [rcan.dev/schemas/rcan-config.json](https://rcan.dev/schemas/rcan-config.json) before starting any runtime. A config that fails schema validation MUST prevent the runtime from starting.
 
 ---
 
@@ -31,7 +34,7 @@ Implementations MUST validate configs against the JSON Schema published at [rcan
 ## 8.3 Reference Example
 
 ```yaml
-rcan_version: "1.3.0"
+rcan_version: "3.2.0"
 
 metadata:
   robot_name:   "Alex"
@@ -127,7 +130,7 @@ The full JSON Schema includes the following optional config blocks. These extend
 - `envelope` — physical envelope the safety gate enforces (workspace, motion, force, proximity, stop and declared safe state, recovery after the gate says no, heartbeat). Informative; validated separately against [rcan.dev/schemas/envelope.json](https://rcan.dev/schemas/envelope.json). See [Appendix C](appendix-c.md)
 
 !!! info ""
-    **Schema reference:** Full JSON Schema at [rcan.dev/schema/rcan.schema.json](https://rcan.dev/schema/rcan.schema.json)
+    **Schema reference:** Full JSON Schema at [rcan.dev/schemas/rcan-config.json](https://rcan.dev/schemas/rcan-config.json)
 
 ---
 
