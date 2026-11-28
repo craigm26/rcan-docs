@@ -1,6 +1,6 @@
 # §6 Safety Invariants
 
-*Status: Stable · RCAN v1.3*
+*Status: Stable · RCAN v3.2*
 
 !!! danger ""
     **These are protocol requirements, not suggestions.** Implementations that violate any invariant in this section are non-conformant. Safety invariants take precedence over all other sections of this specification.

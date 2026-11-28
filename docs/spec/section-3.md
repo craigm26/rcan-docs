@@ -1,6 +1,6 @@
 # §3 Message Format
 
-*Status: Stable · RCAN v2.1*
+*Status: Stable · RCAN v3.2*
 
 All RCAN messages use a common envelope. Implementations MUST support JSON encoding; Protobuf encoding is RECOMMENDED for bandwidth-constrained links. The envelope carries identity, routing, auth, and type metadata — the payload is type-specific.
 
@@ -18,7 +18,7 @@ The normative definition is expressed in Protobuf 3. JSON serialization follows 
 
 ```protobuf
 message RCANMessage {
-  string version        = 1;   // "1.3.0"
+  string version        = 1;   // "3.2.0"
   string message_id     = 2;   // UUID v4
   string source_ruri    = 3;   // Sender RURI
   string target_ruri    = 4;   // Recipient RURI or "broadcast"
@@ -181,6 +181,7 @@ The `type` field determines how the `payload` bytes are interpreted. Each type r
 | `AUTHORITY_RESPONSE (42)` | authority | request_id, rrn, data{}, provided_at |
 | `FIRMWARE_ATTESTATION (43)` | admin | rrn, firmware_version, build_hash, components[], signed_at, signature |
 | `SBOM_UPDATE (44)` | admin | rrn, cyclonedx_version, components[], x_rcan_firmware_hash, attestation_ref, signed_at |
+| `AUTHORIZE (45)` | admin / owner | pending_id, approved (bool), reason (optional), authorizer_id — §16.4 (v3.3) |
 
 ---
 

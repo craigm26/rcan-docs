@@ -1,9 +1,28 @@
-# Docs Site Template
+# RCAN Documentation (`docs.rcan.dev`)
 
-This is the shared template for ecosystem `docs.<domain>` sites.
+Canonical MkDocs Material documentation site for the [RCAN (Robot Communication and Addressing Network)](https://rcan.dev) protocol specification (`§1–§27`, Appendices B & C, compliance templates, bridges, and governance documents).
 
-DO NOT edit this directly for a per-site change. Per-site customization belongs
-in the consuming repo. Edits here propagate to all future docs sites.
+- **Live site:** https://docs.rcan.dev
+- **Protocol home, schemas, conformance & API:** https://rcan.dev ([RobotRegistryFoundation/rcan-spec](https://github.com/RobotRegistryFoundation/rcan-spec))
+- **Registry:** https://robotregistryfoundation.org
 
-See `~/opencastor-ops/docs/standards/docs-site-pattern.md` for the bootstrap
-procedure.
+> **Repository ownership note:** This repository serves `docs.rcan.dev` (redirect target of `rcan.dev/spec/*`) and is scheduled for transfer from `craigm26/rcan-docs` to `RobotRegistryFoundation/rcan-docs`.
+
+## Local Preview
+
+```bash
+pip install -r requirements.txt
+mkdocs serve
+```
+
+## Build
+
+```bash
+mkdocs build --strict
+```
+
+## Canonical Sources & Sync
+
+- `docs/spec/section-*.md` is the live specification prose served at `docs.rcan.dev/spec/`.
+- `docs/spec/appendix-c.md` mirrors [`spec/appendix-c-physical-assurance.md`](https://github.com/RobotRegistryFoundation/rcan-spec/blob/master/spec/appendix-c-physical-assurance.md) in `rcan-spec` with absolute schema/repo links.
+- Shared `docs/` guides (`bridges/`, `compliance/`, `crypto/`, `engagement/`, `federation/`, `governance/`, `verification/`, `whitepaper/`) should be kept synchronized with `RobotRegistryFoundation/rcan-spec`.
